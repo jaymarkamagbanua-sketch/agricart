@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: agricart-web
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=db
+      - DB_USER=agricart_user
+      - DB_PASSWORD=agricart_password
+      - DB_NAME=agricart
+    depends_on:
+      - db
+    volumes:
+      - .:/var/www/html
+    networks:
+      - agricart-network
+
+  db:
+    image: mysql:8.0
+    container_name: agricart-db
+    environment:
+      MYSQL_DATABASE: agricart
+      MYSQL_USER: agricart_user
+      MYSQL_PASSWORD: agricart_password
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - ./database/agricart.sql:/docker-entrypoint-initdb.d/agricart.sql
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - agricart-network
+
+volumes:
+  db_data:
+
+networks:
+  agricart-network:
+    driver: bridge
