@@ -9,8 +9,10 @@ services:
     environment:
       - DB_HOST=db
       - DB_USER=agricart_user
-      - DB_PASSWORD=agricart_password
+      - DB_PASS=agricart_password
       - DB_NAME=agricart
+      - APP_ENV=development
+      - BASE_URL=http://localhost:8080
     depends_on:
       - db
     volumes:

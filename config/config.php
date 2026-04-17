@@ -1,10 +1,19 @@
 <?php
-define('BASE_URL', 'https://agricart-test.infinityfreeapp.com');  // Change for production
-// define('BASE_PATH', dirname(__DIR__));
-define('DB_HOST', 'sql100.infinityfree.com');
-define('DB_USER', 'if0_41688817');
-define('DB_PASS', 'jtkGyowxsqler');       // Set your password
-define('DB_NAME', 'if0_41688817_agricart_test');
+// Load environment variables if .env file exists
+if (file_exists(__DIR__ . '/../.env')) {
+    $env = parse_ini_file(__DIR__ . '/../.env');
+    foreach ($env as $key => $value) {
+        putenv("$key=$value");
+    }
+}
+
+// Use environment variables with fallbacks for development
+define('BASE_URL', getenv('BASE_URL') ?: 'http://localhost');
+define('BASE_PATH', dirname(__DIR__));
+define('DB_HOST', getenv('DB_HOST') ?: 'sql12.freesqldatabase.com');
+define('DB_USER', getenv('DB_USER') ?: 'sql12823554');
+define('DB_PASS', getenv('DB_PASS') ?: 'zMFRdJlG1R');
+define('DB_NAME', getenv('DB_NAME') ?: 'sql12823554');
 define('DB_CHARSET', 'utf8mb4');
 define('APP_NAME', 'AgriCart');
 define('APP_ENV', 'production'); // change to 'production' on live
